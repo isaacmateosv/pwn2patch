@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pwn2Patch - Red Team Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="cyber-header">
+            <div class="logo">
+                <span class="glitch-text" data-text="PWN2PATCH">PWN2PATCH</span>
+                <span class="version-tag">v1.0.0</span>
+            </div>
+            <p class="subtitle">SecOps Automation & Threat Triage</p>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-grid">
+            <!-- Left Column: Controls -->
+            <section class="controls-section glass-panel">
+                <h2 class="section-title"><span class="matrix-icon">[&gt;_]</span> Command Center</h2>
+                
+                <div class="control-group">
+                    <label for="raw-log">Paste Raw Terminal/Pentest Logs:</label>
+                    <div class="textarea-wrapper">
+                        <textarea id="raw-log" placeholder="e.g. Nmap scan results, CVE exploit output, reverse shell logs..."></textarea>
+                    </div>
+                    
+                    <div class="action-row">
+                        <button id="btn-triage" class="cyber-btn primary-btn">
+                            Automate Triage
+                        </button>
+                        <button id="btn-demo" class="cyber-btn secondary-btn ghost">
+                            Simulate Live Pentest
+                        </button>
+                    </div>
+                </div>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="target-url">Automated Target Scan:</label>
+                    <div class="action-row input-row">
+                        <input type="text" id="target-url" placeholder="Enter target URL (e.g. http://example.com) / IP" class="cyber-input" />
+                        <button id="btn-scan" class="cyber-btn primary-btn alt">
+                            Scan Target
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Results -->
+            <section class="results-section glass-panel">
+                <h2 class="section-title"><span class="matrix-icon">[*]</span> Threat Intelligence</h2>
+                
+                <!-- Loading State -->
+                <div id="loading" class="loading-container hidden">
+                    <div class="spinner"></div>
+                    <p class="matrix-text">Analyzing threat data. Please wait...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state">
+                    <div class="radar"></div>
+                    <p>Awaiting logs or scan target to begin analysis.</p>
+                </div>
+
+                <!-- Result Card -->
+                <div id="result-card" class="result-card hidden">
+                    <div class="card-header">
+                        <h3 id="res-title" class="threat-title">Threat Title</h3>
+                        <span id="res-severity" class="severity-badge">SEVERITY</span>
+                    </div>
+
+                    <div class="log-preview-container hidden" id="log-preview-container">
+                        <h4 class="sub-heading">Source Log Highlight:</h4>
+                        <pre><code id="res-source-log" class="monolithic-code"></code></pre>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="action-plan">
+                            <div class="icon-header">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-icon"><path d="m18 15-6-6-6 6"/></svg>
+                                <h4>Dev Action Plan</h4>
+                            </div>
+                            <div id="res-action-plan" class="formatted-content">
+                                <!-- Steps injected here -->
+                            </div>
+                        </div>
+
+                        <div class="growth-habit">
+                            <div class="icon-header highlight-green">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-icon"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m19 12-7-7-7 7"/><path d="m22 19-10-10-10 10"/></svg>
+                                <h4>Growth Habit (Long-term Fix)</h4>
+                            </div>
+                            <div id="res-growth" class="formatted-content">
+                                <!-- Paragraph injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
